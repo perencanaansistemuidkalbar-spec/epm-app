@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPM UID Kalbar</title>
+<meta name="theme-color" content="#0b2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EPM">
+<style>
+ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,Arial,sans-serif;background:#f4f7fb;color:#0b2a4a;text-align:center;padding:24px;box-sizing:border-box}
+ img{width:120px;height:120px}
+ h1{font-size:22px;margin:16px 0 4px}
+ p{margin:0 0 24px;color:#4a5b6e;font-size:14px}
+ a.btn{display:inline-block;background:#0b2a4a;color:#fff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:600}
+ #tip{margin-top:28px;font-size:13px;color:#4a5b6e;max-width:320px}
+ button{margin-top:16px;padding:10px 20px;border-radius:10px;border:1px solid #0b2a4a;background:#fff;color:#0b2a4a;font-weight:600}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="Logo EPM">
+<h1>EPM UID Kalbar</h1>
+<p>Monitoring Pekerjaan &amp; Anggaran</p>
+<a class="btn" id="buka" href="https://script.google.com/macros/s/AKfycbzAguVhV--Jw6pD0rXi2hq6IG6TxXQnWKOiXTsnMC60pPny9n_YoqgbpgtJkE3_UJ10Xw/exec">Buka Aplikasi</a>
+<button id="pasang" hidden>Pasang di HP</button>
+<div id="tip">Pasang di HP: menu ⋮ Chrome → <b>Tambahkan ke layar utama</b> / <b>Instal aplikasi</b>.<br>iPhone: Bagikan → <b>Tambah ke Layar Utama</b>.</div>
+<script>
+ var URL_APP = document.getElementById('buka').href;
+ var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+ if (standalone || /[?&]buka=1/.test(location.search)) location.replace(URL_APP);
+ var ev; addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ev=e; document.getElementById('pasang').hidden=false; });
+ document.getElementById('pasang').onclick = function(){ if(ev){ ev.prompt(); ev=null; this.hidden=true; } };
+</script>
+</body>
+</html>
